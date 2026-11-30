@@ -1,0 +1,40 @@
+#include <stdio.h>
+
+// 공용체: 개수, 무게 중 하나만 담는 공간
+union Item {
+    int count;    // 개수
+    float weight; // 무게
+};
+
+// 구조체: 공용체 + 종류 번호
+struct Box {
+    int type;           // 1이면 사탕, 2면 장난감
+    union Item content; 
+};
+
+// 상자 안의 내용물을 type에 맞게 자동으로 출력해 주는 함수
+void printBox(struct Box b) {
+    if (b.type == 1) {
+        printf("상자 안 사탕: %d개\n", b.content.count);
+    } else if (b.type == 2) {
+        printf("상자 안 장난감: %.1fkg\n", b.content.weight);
+    } else {
+        printf("상자가 비어있거나 알 수 없는 물건입니다.\n");
+    }
+}
+
+int main() {
+    struct Box myBox;
+
+    // 1) 상자에 사탕 5개 넣기
+    myBox.type = 1;
+    myBox.content.count = 5;
+    printBox(myBox); // type이 1이므로 자동으로 사탕 개수 출력
+
+    // 2) 같은 상자에 장난감 무게(1.5kg) 넣기 (사탕 데이터는 덮어써짐)
+    myBox.type = 2;
+    myBox.content.weight = 1.5f;
+    printBox(myBox); // type이 2이므로 자동으로 장난감 무게 출력
+
+    return 0;
+}
